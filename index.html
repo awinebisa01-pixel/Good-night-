@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Coins - Official GHS Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: #f1f1f2; display: flex; justify-content: center; min-height: 100vh; padding: 10px; }
+        
+        .tt-coin { 
+            width: 28px; height: 28px; background: #fedc1c; 
+            border-radius: 50%; border: 2px solid #dfac00; 
+            display: inline-flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 -1px 3px rgba(0,0,0,0.3);
+        }
+        .tt-coin i { color: #fff; font-size: 14px; }
+        
+        .pkg-card { border: 1.5px solid #ebebeb; cursor: pointer; transition: 0.2s; background: #fff; border-radius: 12px; }
+        .pkg-card.selected { border-color: #fe2c55; background: #fffafa; box-shadow: 0 0 0 1px #fe2c55; }
+
+        /* Verified Done Popup */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .success-box { background: white; border-radius: 24px; padding: 40px; text-align: center; width: 95%; max-width: 400px; animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes scaleUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Scrolling History List */
+        .history-item { animation: slideIn 0.5s ease-out forwards; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="w-full max-w-[480px] bg-white rounded-[32px] shadow-2xl overflow-hidden flex flex-col border border-gray-100">
+        
+        <div class="p-6 bg-gray-50 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-brands fa-tiktok text-2xl text-[#fe2c55]"></i>
+                    <h2 class="font-black text-lg">Send to Friend</h2>
+                </div>
+                <span class="text-[10px] bg-green-100 text-green-600 px-2 py-1 rounded-full font-bold uppercase">● Live</span>
+            </div>
+            <input type="text" id="target-user" placeholder="Enter Username (e.g. Garcia14401)" 
+                class="w-full h-14 bg-white border-2 border-gray-200 rounded-xl px-5 font-bold text-lg outline-none focus:border-[#fe2c55] transition-all mb-4">
+            
+            <div class="bg-white rounded-lg border border-gray-100 p-3 h-20 overflow-hidden relative">
+                <p class="text-[10px] font-bold text-gray-400 mb-2 uppercase">Recent Transfers</p>
+                <div id="history-box" class="space-y-2">
+                    <div class="flex justify-between text-[11px] font-medium history-item">
+                        <span class="text-gray-600">@kwesi_77 sent 700 coins</span>
+                        <span class="text-gray-400">2s ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 flex-1">
+            <h3 class="font-bold text-gray-500 uppercase text-xs tracking-widest mb-4">Select Amount</h3>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="pkg-card p-5 text-center" onclick="select(this, 350, 47.85)">
+                    <div class="tt-coin mb-2"><i class="fa-brands fa-tiktok"></i></div>
+                    <p class="text-xl font-black">350</p>
+                    <p class="text-xs text-gray-400">GHS 47.85</p>
+                </div>
+                <div class="pkg-card p-5 text-center selected" onclick="select(this, 700, 95.65)">
+                    <div class="tt-coin mb-2"><i class="fa-brands fa-tiktok"></i></div>
+                    <p class="text-xl font-black">700</p>
+                    <p class="text-xs text-gray-400">GHS 95.65</p>
+                </div>
+                <div class="pkg-card p-5 text-center" onclick="select(this, 1400, 191.25)">
+                    <div class="tt-coin mb-2"><i class="fa-brands fa-tiktok"></i></div>
+                    <p class="text-xl font-black">1,400</p>
+                    <p class="text-xs text-gray-400">GHS 191.25</p>
+                </div>
+                <div class="pkg-card p-5 text-center" onclick="select(this, 3500, 478.05)">
+                    <div class="tt-coin mb-2"><i class="fa-brands fa-tiktok"></i></div>
+                    <p class="text-xl font-black">3,500</p>
+                    <p class="text-xs text-gray-400">GHS 478.05</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-red-50 to-orange-50 p-4 rounded-xl border border-red-100 flex items-center justify-between">
+                <div>
+                    <p class="text-[13px] font-bold text-[#fe2c55]">Invite & Get 100% of 50% Bonus</p>
+                    <p class="text-[10px] text-gray-500">More friends, more cashback!</p>
+                </div>
+                <i class="fa-solid fa-gift text-[#fe2c55] text-xl animate-bounce"></i>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-gray-100 bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-400 font-medium">Total GHS</span>
+                <span id="sum-total" class="text-3xl font-black">GHS 95.65</span>
+            </div>
+            <button id="send-btn" onclick="sendNow()" class="w-full h-14 bg-[#fe2c55] text-white font-black text-lg rounded-xl shadow-lg active:scale-95 transition-all">
+                CONFIRM & SEND NOW
+            </button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="success-box">
+            <div class="w-24 h-24 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2 class="text-3xl font-black mb-2">Verified Done ✅</h2>
+            <p class="text-gray-500 mb-8 px-4 font-medium">Coins successfully sent to <br><b class="text-black" id="pop-user">@User</b></p>
+            
+            <div class="mb-10 inline-block bg-gray-100 px-4 py-2 rounded-lg">
+                <span class="text-[10px] text-gray-400 uppercase font-bold block">Ref ID</span>
+                <span class="font-mono font-bold text-gray-700" id="txn-id">TXN-GH-000000</span>
+            </div>
+            
+            <button onclick="location.reload()" class="w-full h-14 bg-black text-white font-black rounded-xl tracking-widest">OKAY</button>
+        </div>
+    </div>
+
+    <script>
+        // Fake Activity Generator
+        const users = ['josh_gh', 'amina_tiktok', 'mr_beast_fan', 'king_ghana', 'sara_recharge'];
+        const box = document.getElementById('history-box');
+        
+        setInterval(() => {
+            const u = users[Math.floor(Math.random() * users.length)];
+            const amt = [70, 350, 700][Math.floor(Math.random() * 3)];
+            box.innerHTML = `<div class="flex justify-between text-[11px] font-medium history-item">
+                                <span class="text-gray-600">@${u} sent ${amt} coins</span>
+                                <span class="text-gray-400">Just now</span>
+                             </div>`;
+        }, 4000);
+
+        function select(el, amt, price) {
+            document.querySelectorAll('.pkg-card').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('sum-total').innerText = "GHS " + price.toFixed(2);
+        }
+
+        function sendNow() {
+            const user = document.getElementById('target-user').value;
+            if(!user) { alert("Enter a username!"); return; }
+
+            const btn = document.getElementById('send-btn');
+            btn.innerText = "VERIFYING...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('pop-user').innerText = "@" + user;
+                document.getElementById('txn-id').innerText = "TXN-GH-" + Math.floor(Math.random() * 899999 + 100000);
+                document.getElementById('overlay').style.display = 'flex';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
